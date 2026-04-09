@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StyleSense — Know Your Style</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- MOSAIC BACKGROUND -->
+<div class="mosaic-bg" aria-hidden="true">
+  <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="mosaic" x="0" y="0" width="480" height="360" patternUnits="userSpaceOnUse">
+        <rect x="0" y="0" width="478" height="358" fill="#F7F7F5"/>
+        <line x1="180" y1="0" x2="180" y2="358" stroke="#3A3A38" stroke-width="0.5" opacity="0.3"/>
+        <line x1="300" y1="0" x2="300" y2="358" stroke="#3A3A38" stroke-width="0.5" opacity="0.3"/>
+        <line x1="400" y1="0" x2="400" y2="358" stroke="#3A3A38" stroke-width="0.5" opacity="0.3"/>
+        <line x1="60" y1="0" x2="60" y2="358" stroke="#3A3A38" stroke-width="0.5" opacity="0.3"/>
+        <line x1="0" y1="120" x2="478" y2="120" stroke="#3A3A38" stroke-width="0.5" opacity="0.3"/>
+        <line x1="0" y1="220" x2="478" y2="220" stroke="#3A3A38" stroke-width="0.5" opacity="0.3"/>
+        <line x1="0" y1="290" x2="478" y2="290" stroke="#3A3A38" stroke-width="0.5" opacity="0.3"/>
+        <line x1="0" y1="60" x2="180" y2="60" stroke="#3A3A38" stroke-width="0.5" opacity="0.3"/>
+        <line x1="300" y1="60" x2="478" y2="60" stroke="#3A3A38" stroke-width="0.5" opacity="0.3"/>
+        <line x1="180" y1="170" x2="400" y2="170" stroke="#3A3A38" stroke-width="0.5" opacity="0.3"/>
+        <line x1="60" y1="160" x2="60" y2="220" stroke="#3A3A38" stroke-width="0.5" opacity="0.0"/>
+        <line x1="0" y1="160" x2="60" y2="160" stroke="#3A3A38" stroke-width="0.5" opacity="0.3"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#mosaic)"/>
+  </svg>
+</div>
+
+<!-- NAVIGATION -->
+<nav id="nav">
+  <div class="nav-logo" aria-label="StyleSense">
+    <i class="fas fa-eye"></i>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#how-it-works">01. HOW IT WORKS</a></li>
+    <li><a href="#analyse">02. ANALYSE</a></li>
+    <li><a href="#features">03. FEATURES</a></li>
+    <li><a href="#cta">04. CONTACT</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-ghost" onclick="scrollTo2('analyse')">Sign In</button>
+    <button class="btn-forest" onclick="scrollTo2('analyse')">Analyse Free</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="status-badge">
+      <div class="status-dot"></div>
+      <span>AI SYSTEM ONLINE — CLAUDE VISION</span>
+    </div>
+    <h1 class="hero-title">Know<br>Your<br><em>Style.</em></h1>
+    <div class="hero-subtext">
+      <div class="hero-vline"></div>
+      <p>UPLOAD A PHOTO — GET REAL-TIME SKIN TONE, FACIAL STRUCTURE AND BODY TYPE ANALYSIS. CURATED OUTFITS WITH DIRECT LINKS TO MYNTRA, FLIPKART AND AMAZON.</p>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-forest btn-lg" onclick="scrollTo2('analyse')"><i class="fas fa-camera"></i> Start Analysis</button>
+      <button class="btn-ghost btn-lg" onclick="scrollTo2('how-it-works')">How it works →</button>
+    </div>
+
+    <!-- Glass Icons -->
+    <div class="glass-icons-grid">
+      <button class="gi-btn" aria-label="AI Vision"><span class="gi-back" style="--gc:linear-gradient(hsl(123,90%,34%),hsl(108,90%,34%))"></span><span class="gi-front"><span class="gi-inner"><i class="fas fa-eye"></i></span></span><span class="gi-label">VISION</span></button>
+      <button class="gi-btn" aria-label="Skin Analysis"><span class="gi-back" style="--gc:linear-gradient(hsl(283,90%,50%),hsl(268,90%,50%))"></span><span class="gi-front"><span class="gi-inner"><i class="fas fa-palette"></i></span></span><span class="gi-label">SKIN</span></button>
+      <button class="gi-btn" aria-label="Body Type"><span class="gi-back" style="--gc:linear-gradient(hsl(43,90%,50%),hsl(28,90%,50%))"></span><span class="gi-front"><span class="gi-inner"><i class="fas fa-person"></i></span></span><span class="gi-label">BODY</span></button>
+      <button class="gi-btn" aria-label="Face Shape"><span class="gi-back" style="--gc:linear-gradient(hsl(3,90%,50%),hsl(348,90%,50%))"></span><span class="gi-front"><span class="gi-inner"><i class="fas fa-face-smile"></i></span></span><span class="gi-label">FACE</span></button>
+      <button class="gi-btn" aria-label="Outfits"><span class="gi-back" style="--gc:linear-gradient(hsl(223,90%,50%),hsl(208,90%,50%))"></span><span class="gi-front"><span class="gi-inner"><i class="fas fa-shirt"></i></span></span><span class="gi-label">OUTFITS</span></button>
+      <button class="gi-btn" aria-label="Shopping"><span class="gi-back" style="--gc:linear-gradient(hsl(13,90%,50%),hsl(353,90%,50%))"></span><span class="gi-front"><span class="gi-inner"><i class="fas fa-bag-shopping"></i></span></span><span class="gi-label">SHOP</span></button>
+    </div>
+
+    <div class="hero-meta">
+      <div class="hero-stat"><span class="hero-stat-n">100+</span><span class="hero-stat-l">PARAMETERS</span></div>
+      <div class="hero-stat-div"></div>
+      <div class="hero-stat"><span class="hero-stat-n">9</span><span class="hero-stat-l">OUTFITS</span></div>
+      <div class="hero-stat-div"></div>
+      <div class="hero-stat"><span class="hero-stat-n">3</span><span class="hero-stat-l">PLATFORMS</span></div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="wireframe-box">
+      <svg class="orbit-svg" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="180" cy="180" r="140" fill="none" stroke="#1A3C2B" stroke-width="0.75" stroke-dasharray="5 5"/>
+        <circle cx="180" cy="180" r="90" fill="none" stroke="#1A3C2B" stroke-width="0.5" stroke-dasharray="3 6" opacity="0.4"/>
+        <circle cx="180" cy="180" r="8" fill="#1A3C2B"/>
+        <line x1="180" y1="180" x2="180" y2="40" stroke="#1A3C2B" stroke-width="0.75" opacity="0.3"/>
+        <line x1="180" y1="180" x2="300" y2="270" stroke="#1A3C2B" stroke-width="0.75" opacity="0.3"/>
+        <line x1="180" y1="180" x2="60" y2="270" stroke="#1A3C2B" stroke-width="0.75" opacity="0.3"/>
+        <g class="orbit-nodes">
+          <circle cx="180" cy="40" r="6" fill="none" stroke="#FF8C69" stroke-width="1.5"/>
+          <circle cx="180" cy="40" r="2" fill="#FF8C69"/>
+        </g>
+        <g class="orbit-nodes-2">
+          <circle cx="300" cy="270" r="6" fill="none" stroke="#9EFFBF" stroke-width="1.5"/>
+          <circle cx="300" cy="270" r="2" fill="#9EFFBF"/>
+        </g>
+        <g class="orbit-nodes-3">
+          <circle cx="60" cy="270" r="6" fill="none" stroke="#F4D35E" stroke-width="1.5"/>
+          <circle cx="60" cy="270" r="2" fill="#F4D35E"/>
+        </g>
+        <text x="186" y="32" font-family="JetBrains Mono" font-size="8" fill="#FF8C69" opacity="0.8">SKIN</text>
+        <text x="306" y="272" font-family="JetBrains Mono" font-size="8" fill="#9EFFBF" opacity="0.8">BODY</text>
+        <text x="30" y="272" font-family="JetBrains Mono" font-size="8" fill="#F4D35E" opacity="0.8">FACE</text>
+        <text x="158" y="186" font-family="JetBrains Mono" font-size="9" fill="#1A3C2B">AI</text>
+      </svg>
+      <div class="wireframe-corners">
+        <span class="wf-c tl"></span><span class="wf-c tr"></span>
+        <span class="wf-c bl"></span><span class="wf-c br"></span>
+      </div>
+      <div class="wireframe-label"><span>STYLEAI_SYS_V3</span><span class="wf-status">◼ ACTIVE</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works">
+  <div class="section-header">
+    <div class="section-eyebrow">02. PROCESS</div>
+    <h2 class="section-title">How It Works</h2>
+  </div>
+  <div class="steps-bento">
+    <div class="step-card bento-card" data-accent="coral">
+      <div class="step-num">01</div>
+      <div class="bento-accent coral"></div>
+      <div class="step-label mono-tag">UPLOAD_PHOTO.jpg</div>
+      <h3 class="step-title">Upload Your Photo</h3>
+      <p class="step-desc">Drag-drop or browse. Claude Vision AI processes your image directly — your photo never touches our servers.</p>
+      <div class="step-mockup">
+        <div class="mock-bar"><span class="mock-dot coral"></span><span class="mock-txt">uploading... 100%</span></div>
+        <div class="mock-bar"><span class="mock-dot mint"></span><span class="mock-txt">format: image/jpeg</span></div>
+      </div>
+    </div>
+    <div class="step-card bento-card" data-accent="mint">
+      <div class="step-num">02</div>
+      <div class="bento-accent mint"></div>
+      <div class="step-label mono-tag">AI_ANALYSE.run</div>
+      <h3 class="step-title">AI Builds Profile</h3>
+      <p class="step-desc">100+ parameters — skin tone spectrum, facial geometry, body silhouette — create your unique style identity.</p>
+      <div class="step-mockup">
+        <div class="mock-bar"><span class="mock-dot mint"></span><span class="mock-txt">skin_tone: Medium Warm</span></div>
+        <div class="mock-bar"><span class="mock-dot gold"></span><span class="mock-txt">face_shape: Oval</span></div>
+        <div class="mock-bar"><span class="mock-dot coral"></span><span class="mock-txt">body_type: Athletic</span></div>
+      </div>
+    </div>
+    <div class="step-card bento-card" data-accent="gold">
+      <div class="step-num">03</div>
+      <div class="bento-accent gold"></div>
+      <div class="step-label mono-tag">SHOP_NOW.link</div>
+      <h3 class="step-title">Shop Your Look</h3>
+      <p class="step-desc">9 curated outfits matched to your profile. Filter by occasion and season. Click to shop Myntra, Flipkart, Amazon.</p>
+      <div class="step-mockup">
+        <div class="mock-bar"><span class="mock-dot coral"></span><span class="mock-txt">→ myntra.com/search...</span></div>
+        <div class="mock-bar"><span class="mock-dot mint"></span><span class="mock-txt">→ amazon.in/s?k=...</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- UPLOAD SECTION -->
+<section id="analyse">
+  <div class="section-header">
+    <div class="section-eyebrow">02. ANALYSE</div>
+    <h2 class="section-title">Upload Your Photo</h2>
+  </div>
+
+  <div class="analyse-grid">
+    <div class="analyse-left">
+      <!-- Gender toggle -->
+      <div class="field-group">
+        <div class="mono-tag field-label">IDENTITY_PREFERENCE</div>
+        <div class="gender-row">
+          <button class="gender-btn active" data-gender="male">MALE</button>
+          <button class="gender-btn" data-gender="female">FEMALE</button>
+          <button class="gender-btn" data-gender="non-binary">NON-BINARY</button>
+        </div>
+      </div>
+
+      <!-- Upload area -->
+      <div class="upload-zone bento-card" id="uploadArea">
+        <input type="file" id="fileInput" accept="image/*" hidden>
+        <div id="uploadPlaceholder" class="upload-placeholder">
+          <div class="upload-icon-box"><i class="fas fa-camera"></i></div>
+          <div class="upload-title">DROP PHOTO HERE</div>
+          <div class="upload-sub mono-tag">JPG · PNG · HEIC · MAX 10MB</div>
+          <button class="btn-ghost" onclick="document.getElementById('fileInput').click()">BROWSE FILES</button>
+        </div>
+        <div id="uploadPreview" class="upload-preview hidden">
+          <img id="previewImg" src="" alt="preview">
+          <button class="preview-change btn-ghost" onclick="document.getElementById('fileInput').click()"><i class="fas fa-redo"></i> CHANGE</button>
+        </div>
+        <div class="bento-corners">
+          <span class="bc tl"></span><span class="bc tr"></span>
+          <span class="bc bl"></span><span class="bc br"></span>
+        </div>
+      </div>
+
+      <button class="btn-forest btn-full" id="analyseBtn" disabled>
+        <i class="fas fa-microchip"></i>
+        <span id="analyseLabel">ANALYSE MY STYLE</span>
+      </button>
+    </div>
+
+    <div class="analyse-right">
+      <div class="tips-list">
+        <div class="mono-tag tips-head">PHOTO_REQUIREMENTS.md</div>
+        <div class="tip-item"><span class="tip-dot coral"></span><div><div class="tip-title">NATURAL LIGHTING</div><div class="tip-body">Stand near a window. Avoid flash or overhead lights — they distort your true skin tone.</div></div></div>
+        <div class="tip-item"><span class="tip-dot mint"></span><div><div class="tip-title">FACE + BODY VISIBLE</div><div class="tip-body">A full or half-body shot with your face visible gives the most accurate profile.</div></div></div>
+        <div class="tip-item"><span class="tip-dot gold"></span><div><div class="tip-title">NEUTRAL CLOTHING</div><div class="tip-body">Simple, fitted clothing helps the AI assess your body shape without pattern distortion.</div></div></div>
+        <div class="tip-item"><span class="tip-dot forest"></span><div><div class="tip-title">100% PRIVATE</div><div class="tip-body">Your photo goes directly to Claude AI. Never stored, never shared on any server.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- FILTERS SECTION -->
+<section id="filtersSection" class="hidden">
+  <div class="section-header">
+    <div class="section-eyebrow">03. CONFIGURE</div>
+    <h2 class="section-title">Set Preferences</h2>
+  </div>
+  <div class="filters-grid">
+    <div class="filter-group">
+      <div class="mono-tag field-label">OCCASION</div>
+      <div class="pill-row" id="occasionFilter">
+        <button class="pill active" data-val="casual">CASUAL</button>
+        <button class="pill" data-val="formal">FORMAL</button>
+        <button class="pill" data-val="party">PARTY</button>
+        <button class="pill" data-val="festive">FESTIVE</button>
+        <button class="pill" data-val="all">ALL</button>
+      </div>
+    </div>
+    <div class="filter-group">
+      <div class="mono-tag field-label">SEASON</div>
+      <div class="pill-row" id="seasonFilter">
+        <button class="pill active" data-val="all-season">ALL SEASON</button>
+        <button class="pill" data-val="summer">SUMMER</button>
+        <button class="pill" data-val="winter">WINTER</button>
+        <button class="pill" data-val="monsoon">MONSOON</button>
+      </div>
+    </div>
+    <div class="filter-group">
+      <div class="mono-tag field-label">BUDGET</div>
+      <div class="pill-row" id="budgetFilter">
+        <button class="pill active" data-val="mid-range">MID-RANGE</button>
+        <button class="pill" data-val="budget">BUDGET</button>
+        <button class="pill" data-val="premium">PREMIUM</button>
+      </div>
+    </div>
+    <div class="filter-group">
+      <div class="mono-tag field-label">REGION</div>
+      <div class="pill-row" id="regionFilter">
+        <button class="pill active" data-val="india">INDIA</button>
+        <button class="pill" data-val="global">GLOBAL</button>
+      </div>
+    </div>
+  </div>
+  <div class="filters-action">
+    <button class="btn-forest btn-lg" onclick="runAnalysis()"><i class="fas fa-microchip"></i> RUN AI ANALYSIS</button>
+  </div>
+</section>
+
+<!-- PROGRESS SECTION -->
+<section id="progressSection" class="hidden">
+  <div class="progress-header mono-tag" id="progressTitle">INITIALISING AI MODULES...</div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-steps">
+    <div class="ps" id="ps1"><span class="ps-ico"><i class="fas fa-upload"></i></span><div><div class="ps-label">READING IMAGE</div><div class="ps-sub mono-tag">preparing vision input</div></div></div>
+    <div class="ps" id="ps2"><span class="ps-ico"><i class="fas fa-palette"></i></span><div><div class="ps-label">SKIN TONE DETECTION</div><div class="ps-sub mono-tag">warm / cool / neutral spectrum</div></div></div>
+    <div class="ps" id="ps3"><span class="ps-ico"><i class="fas fa-user"></i></span><div><div class="ps-label">FACIAL GEOMETRY</div><div class="ps-sub mono-tag">mapping face shape</div></div></div>
+    <div class="ps" id="ps4"><span class="ps-ico"><i class="fas fa-ruler-combined"></i></span><div><div class="ps-label">BODY PROPORTIONS</div><div class="ps-sub mono-tag">silhouette classification</div></div></div>
+  </div>
+</section>
+
+<!-- RESULTS SECTION -->
+<section id="resultsWrapper" class="hidden">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">04. PROFILE</div>
+    <h2 class="section-title">Your Style Profile</h2>
+  </div>
+
+  <!-- Analysis Cards -->
+  <div class="analysis-grid reveal">
+    <!-- Skin Card -->
+    <div class="analysis-card bento-card" id="skinCard">
+      <div class="bento-accent coral"></div>
+      <div class="mono-tag card-tag">SKIN_ANALYSIS.json</div>
+      <div class="card-title" id="skinTitle">—</div>
+      <div class="undertone-badge" id="undertoneBadge">—</div>
+      <p class="card-desc" id="skinDesc">—</p>
+      <div class="palette-row" id="skinPalette"></div>
+      <div class="avoid-label mono-tag">AVOID_PALETTE</div>
+      <div class="palette-row avoid-row" id="avoidPalette"></div>
+    </div>
+    <!-- Body Card -->
+    <div class="analysis-card bento-card" id="bodyCard">
+      <div class="bento-accent mint"></div>
+      <div class="mono-tag card-tag">BODY_ANALYSIS.json</div>
+      <div class="card-title" id="bodyTitle">—</div>
+      <p class="card-desc" id="bodyDesc">—</p>
+      <div class="dos-donts-grid">
+        <div>
+          <div class="mono-tag dd-label">DO</div>
+          <ul class="dd-list" id="bodyDos"></ul>
+        </div>
+        <div>
+          <div class="mono-tag dd-label">AVOID</div>
+          <ul class="dd-list avoid" id="bodyDonts"></ul>
+        </div>
+      </div>
+    </div>
+    <!-- Face Card -->
+    <div class="analysis-card bento-card" id="faceCard">
+      <div class="bento-accent gold"></div>
+      <div class="mono-tag card-tag">FACE_ANALYSIS.json</div>
+      <div class="card-title" id="faceTitle">—</div>
+      <p class="card-desc" id="faceDesc">—</p>
+      <div class="mono-tag dd-label">NECKLINES</div>
+      <div class="pill-cloud" id="faceNecklines"></div>
+      <div class="mono-tag dd-label" style="margin-top:12px">ACCESSORIES</div>
+      <div class="pill-cloud" id="faceAccessories"></div>
+    </div>
+  </div>
+
+  <!-- Colour Story -->
+  <div class="section-divider reveal"></div>
+  <div class="colour-story reveal">
+    <div class="section-eyebrow">COLOUR_STORY.palette</div>
+    <h3 class="sub-title">Your Recommended Palette</h3>
+    <div class="big-swatches" id="bigSwatches"></div>
+    <div class="avoid-row-big"><div class="mono-tag">COLOURS TO AVOID</div><div class="avoid-swatches-big" id="avoidSwatchesBig"></div></div>
+  </div>
+
+  <!-- Outfits Section -->
+  <div class="section-divider reveal"></div>
+  <section id="outfitsSection" class="reveal">
+    <div class="section-header">
+      <div class="section-eyebrow">05. WARDROBE</div>
+      <h2 class="section-title">Curated Outfits</h2>
+      <p class="section-sub mono-tag">MATCHED TO YOUR PROFILE — CLICK TO SHOP INSTANTLY</p>
+    </div>
+    <div class="loading-outfits hidden" id="loadingOutfits">
+      <div class="mono-tag">FETCHING_OUTFITS.run...</div>
+    </div>
+    <div class="outfits-grid" id="outfitsContainer"></div>
+  </section>
+
+  <!-- Share -->
+  <div class="section-divider reveal"></div>
+  <div class="share-bar reveal">
+    <div><div class="mono-tag">SHARE_RESULTS.social</div><h3 class="share-title">Share your profile</h3></div>
+    <div class="share-btns">
+      <button class="sh-btn wa" onclick="shareWhatsApp()"><i class="fab fa-whatsapp"></i> WHATSAPP</button>
+      <button class="sh-btn ig" onclick="shareInstagram()"><i class="fab fa-instagram"></i> INSTAGRAM</button>
+      <button class="sh-btn lnk" onclick="copyLink()"><i class="fas fa-link"></i> COPY LINK</button>
+      <button class="sh-btn re" onclick="reanalyse()"><i class="fas fa-redo"></i> REANALYSE</button>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- FEATURES BENTO GRID -->
+<section id="features">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">06. CAPABILITIES</div>
+    <h2 class="section-title">What StyleSense Does</h2>
+  </div>
+  <div class="features-bento reveal" id="featuresBento">
+    <div class="feature-card bento-card" data-glow="1">
+      <div class="bento-accent coral"></div>
+      <div class="mono-tag card-tag">MODULE_01</div>
+      <i class="feature-ico fas fa-palette"></i>
+      <h3 class="feature-title">Skin Tone Analysis</h3>
+      <p class="feature-desc">Identifies Fitzpatrick scale, warm/cool/neutral undertone, and your personal colour season palette.</p>
+      <div class="step-mockup">
+        <div class="mock-bar"><span class="mock-chip" style="background:#C4A882"></span><span class="mock-txt">fitzpatrick: 4</span></div>
+        <div class="mock-bar"><span class="mock-chip" style="background:#8B6E4E"></span><span class="mock-txt">undertone: Warm</span></div>
+      </div>
+    </div>
+    <div class="feature-card bento-card" data-glow="1">
+      <div class="bento-accent mint"></div>
+      <div class="mono-tag card-tag">MODULE_02</div>
+      <i class="feature-ico fas fa-person"></i>
+      <h3 class="feature-title">Body Type Mapping</h3>
+      <p class="feature-desc">Classifies body silhouette and generates tailored do's and don'ts for gender-specific dressing.</p>
+      <div class="step-mockup">
+        <div class="mock-bar"><span class="mock-chip mint"></span><span class="mock-txt">shape: Athletic</span></div>
+        <div class="mock-bar"><span class="mock-chip gold"></span><span class="mock-txt">fit: slim-straight</span></div>
+      </div>
+    </div>
+    <div class="feature-card bento-card" data-glow="1">
+      <div class="bento-accent gold"></div>
+      <div class="mono-tag card-tag">MODULE_03</div>
+      <i class="feature-ico fas fa-face-smile"></i>
+      <h3 class="feature-title">Facial Structure</h3>
+      <p class="feature-desc">Maps facial geometry to recommend ideal necklines, collar styles, and accessories.</p>
+      <div class="step-mockup">
+        <div class="mock-bar"><span class="mock-chip" style="background:#F4D35E"></span><span class="mock-txt">face: Oval</span></div>
+        <div class="mock-bar"><span class="mock-chip" style="background:#FF8C69"></span><span class="mock-txt">neckline: V-neck</span></div>
+      </div>
+    </div>
+    <div class="feature-card bento-card" data-glow="1">
+      <div class="bento-accent forest"></div>
+      <div class="mono-tag card-tag">MODULE_04</div>
+      <i class="feature-ico fas fa-bag-shopping"></i>
+      <h3 class="feature-title">Live Shopping Links</h3>
+      <p class="feature-desc">Generates gender + season + occasion aware outfit cards with direct Myntra, Flipkart and Amazon links.</p>
+      <div class="step-mockup">
+        <div class="mock-bar"><span class="mock-chip" style="background:#FF3F6C"></span><span class="mock-txt">→ myntra.com</span></div>
+        <div class="mock-bar"><span class="mock-chip" style="background:#2874F0"></span><span class="mock-txt">→ flipkart.com</span></div>
+        <div class="mock-bar"><span class="mock-chip" style="background:#FF9900"></span><span class="mock-txt">→ amazon.in</span></div>
+      </div>
+    </div>
+  </div>
+  <!-- Bento Spotlight (canvas layer) -->
+  <div class="bento-spotlight" id="bentoSpotlight"></div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- NETWORK TOPOLOGY -->
+<section id="topology">
+  <div class="topology-inner reveal">
+    <div class="topology-text">
+      <div class="section-eyebrow">07. ARCHITECTURE</div>
+      <h2 class="section-title">AI Network</h2>
+      <p class="topology-desc">Three vision modules — skin, face, body — feed into the central StyleSense AI which generates your personalised profile and shopping queries.</p>
+      <div class="topo-legend">
+        <div class="topo-leg-item"><span class="topo-dot" style="background:#FF8C69"></span><span class="mono-tag">SKIN MODULE</span></div>
+        <div class="topo-leg-item"><span class="topo-dot" style="background:#9EFFBF"></span><span class="mono-tag">BODY MODULE</span></div>
+        <div class="topo-leg-item"><span class="topo-dot" style="background:#F4D35E"></span><span class="mono-tag">FACE MODULE</span></div>
+        <div class="topo-leg-item"><span class="topo-dot" style="background:#1A3C2B"></span><span class="mono-tag">STYLE CORE</span></div>
+      </div>
+    </div>
+    <div class="topology-graph reveal">
+      <svg viewBox="0 0 450 450" xmlns="http://www.w3.org/2000/svg" class="topo-svg">
+        <circle cx="225" cy="225" r="222" fill="none" stroke="#3A3A38" stroke-width="0.75" opacity="0.3"/>
+        <circle cx="225" cy="225" r="140" fill="none" stroke="#1A3C2B" stroke-width="0.5" stroke-dasharray="4 6"/>
+        <line x1="225" y1="225" x2="225" y2="85" stroke="#1A3C2B" stroke-width="1" opacity="0.2"/>
+        <line x1="225" y1="225" x2="346" y2="296" stroke="#1A3C2B" stroke-width="1" opacity="0.2"/>
+        <line x1="225" y1="225" x2="104" y2="296" stroke="#1A3C2B" stroke-width="1" opacity="0.2"/>
+        <circle cx="225" cy="225" r="16" fill="#1A3C2B"/>
+        <text x="225" y="229" font-family="JetBrains Mono" font-size="7" fill="white" text-anchor="middle">STYLE</text>
+        <g class="topo-node-1">
+          <circle cx="225" cy="85" r="10" fill="none" stroke="#FF8C69" stroke-width="1.5"/>
+          <circle cx="225" cy="85" r="4" fill="#FF8C69"/>
+        </g>
+        <g class="topo-node-2">
+          <circle cx="346" cy="296" r="10" fill="none" stroke="#9EFFBF" stroke-width="1.5"/>
+          <circle cx="346" cy="296" r="4" fill="#9EFFBF"/>
+        </g>
+        <g class="topo-node-3">
+          <circle cx="104" cy="296" r="10" fill="none" stroke="#F4D35E" stroke-width="1.5"/>
+          <circle cx="104" cy="296" r="4" fill="#F4D35E"/>
+        </g>
+        <text x="225" y="72" font-family="JetBrains Mono" font-size="8" fill="#FF8C69" text-anchor="middle">SKIN</text>
+        <text x="362" y="294" font-family="JetBrains Mono" font-size="8" fill="#9EFFBF">BODY</text>
+        <text x="76" y="294" font-family="JetBrains Mono" font-size="8" fill="#F4D35E">FACE</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">08. REVIEWS</div>
+    <h2 class="section-title">What Users Say</h2>
+  </div>
+  <div class="testimonials-grid reveal">
+    <div class="testi-card bento-card">
+      <div class="testi-top">
+        <i class="fas fa-quote-left testi-quote"></i>
+        <div class="stars">★★★★★</div>
+      </div>
+      <p class="testi-body">"The skin tone analysis was spot-on. It told me exactly why terracotta always looked great on me — warm undertones. The Myntra links saved me hours of browsing."</p>
+      <div class="testi-footer">
+        <div class="testi-avatar">P</div>
+        <div><div class="mono-tag testi-name">PRIYA S.</div><div class="mono-tag testi-role">UX DESIGNER, BANGALORE</div></div>
+      </div>
+    </div>
+    <div class="testi-card bento-card">
+      <div class="testi-top">
+        <i class="fas fa-quote-left testi-quote"></i>
+        <div class="stars">★★★★★</div>
+      </div>
+      <p class="testi-body">"First time I got mens fashion suggestions that weren't just 'wear a suit'. The Athletic body type analysis with slim-straight trouser recommendations was genuinely useful."</p>
+      <div class="testi-footer">
+        <div class="testi-avatar">R</div>
+        <div><div class="mono-tag testi-name">ROHAN M.</div><div class="mono-tag testi-role">PRODUCT MANAGER, MUMBAI</div></div>
+      </div>
+    </div>
+    <div class="testi-card bento-card">
+      <div class="testi-top">
+        <i class="fas fa-quote-left testi-quote"></i>
+        <div class="stars">★★★★★</div>
+      </div>
+      <p class="testi-body">"I selected Monsoon + Casual and got waterproof windbreakers and trail sneakers. Actually what I needed. Not generic advice."</p>
+      <div class="testi-footer">
+        <div class="testi-avatar">A</div>
+        <div><div class="mono-tag testi-name">ARJUN K.</div><div class="mono-tag testi-role">ENGINEER, HYDERABAD</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CTA FORM -->
+<section id="cta">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">09. CONNECT</div>
+    <h2 class="section-title">Get in Touch</h2>
+  </div>
+  <div class="cta-form-wrap reveal">
+    <div class="cta-form bento-card">
+      <div class="form-corners">
+        <span class="fc tl"></span><span class="fc tr"></span>
+        <span class="fc bl"></span><span class="fc br"></span>
+      </div>
+      <div class="mono-tag cta-label">CONTACT_FORM.init</div>
+      <div class="form-group">
+        <div class="mono-tag field-label">NAME_INPUT</div>
+        <input type="text" class="form-input" placeholder="Your full name" autocomplete="name">
+      </div>
+      <div class="form-group">
+        <div class="mono-tag field-label">EMAIL_INPUT</div>
+        <input type="email" class="form-input" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <div class="mono-tag field-label">MESSAGE_INPUT</div>
+        <textarea class="form-input form-textarea" placeholder="Feedback, collaboration, or just hello..."></textarea>
+      </div>
+      <button class="btn-forest btn-full" onclick="showToast('Message sent! We will get back to you. ✦')">
+        <i class="fas fa-paper-plane"></i> SEND MESSAGE
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <div class="footer-logo"><div class="nav-logo sm"><i class="fas fa-eye"></i></div><span class="footer-brand">StyleSense</span></div>
+    <div class="mono-tag footer-tag">KNOW YOUR STYLE — BY YAAR © 2025</div>
+  </div>
+  <div class="footer-links">
+    <a href="https://github.com/vinayaktiwari18" target="_blank" class="footer-link"><i class="fab fa-github"></i> GITHUB</a>
+    <a href="https://linkedin.com/in/vinayak-tiwari-8856373b9" target="_blank" class="footer-link"><i class="fab fa-linkedin"></i> LINKEDIN</a>
+    <a href="https://yaar.world" target="_blank" class="footer-link"><i class="fas fa-globe"></i> YAAR.WORLD</a>
+  </div>
+  <div class="mono-tag footer-copy">BUILT BY VINAYAK TIWARI · HYDERABAD</div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
